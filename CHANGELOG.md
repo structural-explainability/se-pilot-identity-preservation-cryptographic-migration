@@ -169,7 +169,9 @@ uvx cffconvert --validate
 
 ```shell
 .\sit.ps1
-uvx gha-tools autoupdate --pin=all --write .github/workflows
+
+uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
+
 uvx zizmor@latest .github/ --fix
 ```
 

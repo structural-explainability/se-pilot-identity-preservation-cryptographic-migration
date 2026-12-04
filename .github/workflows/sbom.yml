@@ -56,7 +56,7 @@ jobs:
       # ============================================================
 
       - name: A1) Checkout repository code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
         # WHY: Syft must inspect the checked-out repository and its
@@ -67,7 +67,7 @@ jobs:
       # ============================================================
 
       - name: B1) Generate SPDX JSON SBOM
-        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0
+        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0.24.3
         with:
           path: .
           format: spdx-json
@@ -79,7 +79,7 @@ jobs:
         # inventory to GitHub's Dependency Graph.
 
       - name: B2) Generate CycloneDX JSON SBOM
-        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0
+        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0.24.3
         with:
           path: .
           format: cyclonedx-json

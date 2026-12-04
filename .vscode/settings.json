@@ -25,6 +25,8 @@
       "pypi",
       "pyproject",
       "pytest",
+      "PYTHONIOENCODING",
+      "PYTHONUNBUFFERED",
       "sdist",
       "stdlib",
       "unanchorable",
