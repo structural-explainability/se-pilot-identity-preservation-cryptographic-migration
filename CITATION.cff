@@ -1,0 +1,51 @@
+# ============================================================
+# CITATION.cff (How to cite this project)
+# ============================================================
+
+cff-version: "1.2.0"
+type: software
+message: "If you use this work, please cite it using the metadata in this file."
+
+title: "SE Pilot: Identity Preservation in Cryptographic Migration"
+version: "0.1.0"
+date-released: "2026-12-04"
+
+authors:
+  - family-names: Case
+    given-names: Denise M.
+    orcid: "https://orcid.org/0000-0001-6165-7389"
+    affiliation: "Northwest Missouri State University, School of Computer Science and Information Systems, Maryville, MO, USA"
+
+repository-code: "https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration"
+url: "https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration"
+license: MIT
+
+abstract: >
+  Research software for investigating evidence-grounded identity
+  preservation across cryptographic migrations. The feasibility
+  pilot examines whether preservation of cryptographic uses can
+  be established across changes in algorithms, implementations,
+  locations and representations. The study separates observations,
+  identity criteria, evidence requirements, trust policies,
+  correspondence judgments and independent ground truth.
+  Controlled experiments and empirical evaluation of cryptographic
+  discovery evidence investigate the limits of justified
+  correspondence judgments and the additional evidence required
+  to resolve them. Independently executable research freezes
+  support reproducibility and scientific record preservation.
+
+keywords:
+  - structural-explainability
+  - operational-identity
+  - identity-preservation
+  - cryptographic-migration
+  - cryptographic-discovery
+  - cryptographic-inventory
+  - cryptography-bill-of-materials
+  - CBOM
+  - CycloneDX
+  - crypto-agility
+  - post-quantum-cryptography
+  - evidence-sufficiency
+  - cybersecurity
+  - reproducibility

@@ -1,0 +1,62 @@
+# ============================================================
+# SE_MANIFEST.toml (Repository Declaration)
+# ============================================================
+
+schema = "se-manifest-schema"
+schema_version = "0.5.2"
+schema_url = "https://raw.githubusercontent.com/structural-explainability/se-manifest-schema/main/manifest-schema.toml"
+
+[meta]
+framework = "Structural Explainability"
+framework_url = "https://github.com/structural-explainability"
+purpose = "Declares this repository's role in the Structural Explainability ecosystem."
+
+[repository]
+organization = "structural-explainability"
+name = "se-pilot-identity-preservation-cryptographic-migration"
+class = "pilot"
+kind = "identity-preservation"
+status = "active"
+since = "2026"
+summary = "Pilot study of evidence-grounded identity preservation across cryptographic migrations."
+
+[layer]
+space = "research"
+role = "pilot"
+
+[depends]
+required = []
+optional = []
+
+[provides]
+artifacts = [
+    "README.md",
+]
+
+[scope]
+includes = [
+    "cryptographic-use identity criteria",
+    "security-obligation preservation",
+    "cryptographic discovery evidence",
+    "evidence sufficiency and trust policies",
+    "explicit correspondence judgments and limitation outcomes",
+    "controlled migration histories with independent ground truth",
+    "empirical evaluation of cryptographic inventory evidence",
+    "scientific record preservation and experimental reproducibility",
+]
+
+excludes = [
+    "cryptographic algorithm design",
+    "cryptanalysis and cryptographic security proofs",
+    "general cryptographic scanner correctness",
+    "certification of organizational post-quantum readiness",
+    "claims of migration success unsupported by operational evidence",
+    "claims of generalization from cases known during design or engineering validation",
+]
+
+[citation]
+cff = "CITATION.cff"
+preferred = "CITATION.cff"
+
+[traceability]
+identifier_map = "none"
