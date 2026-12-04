@@ -1,34 +1,63 @@
 # ============================================================
 # .markdownlint-cli2.yaml (ALL-PY-SRC-PYPI-REPOS)
 # ============================================================
-# Updated: 2026-09-23
+# Updated: 2026-12-04
 #
-# WHY: Check authored Markdown while ignoring generated output,
-# dependency directories, virtual environments, caches, and build artifacts.
-# REQ: Markdown lint should check source documentation, not generated docs,
-# dependency trees, coverage output, or runtime artifacts.
+# REQ: Delete any other markdown configuration files to avoid conflicts.
 #
-# Run with:
-# npx markdownlint-cli2 --fix
+# WHAT: Configures Markdown validation for published Python packages.
+#       YAML is a human-readable configuration file format.
+#       Markdownlint checks documentation against formatting rules.
+#
+# WHEN: Use in repositories that publish Python packages to PyPI.
+#       Run checks when reviewing or preparing documentation.
+#
+# WHY: Published package documentation follows a more consistent
+#      formatting standard while excluding generated and external files.
+#
+# HOW: Open a terminal in the repository root and run:
+#
+#      npx markdownlint-cli2
+#
+#      To automatically correct supported formatting problems:
+#
+#      npx markdownlint-cli2 --fix
+#
+# TOOLS: markdownlint-cli2 runs using Node.js and npx.
+#        The VS Code markdownlint extension also recognizes these rules.
+#
+# SKILLS: Markdown, YAML, documentation quality, automated validation,
+#         file patterns, and software publishing.
+#
+# REQ: Check authored Markdown rather than generated documentation,
+#      dependency trees, caches, or build artifacts.
+#
+# OBS: The --fix option modifies Markdown files.
+# OBS: Publication rules replace the relaxed Markdown rule configuration.
+#
+# CUSTOM: Adjust file exclusions and rules for project requirements.
+# ============================================================
 
-# === Authored Markdown inputs ===
+# =================================
+# === INPUT GLOBS ===
+# =================================
 
 globs:
   - "**/*.md"
 
-# === Generated, dependency, cache, and non-source ignores ===
+
+# =================================
+# === IGNORES ===
+# =================================
 
 ignores:
   # WHY: Virtual environments and dependency trees are not authored Markdown.
-  - "docs/en/run.md" # CUSTOM: FROZEN FILE, DO NOT LINT
   - ".venv/**"
   - "**/.venv/**"
   - "node_modules/**"
   - "**/node_modules/**"
 
   # WHY: Build and distribution output is generated.
-  - "bin/**"
-  - "**/bin/**"
   - "build/**"
   - "**/build/**"
   - "dist/**"
@@ -61,15 +90,18 @@ ignores:
   - "**/CODEOWNERS"
   - "**/.github/CODEOWNERS"
 
-# === Markdown lint defaults ===
+
+# =================================
+# === CONFIG RULES ===
+# =================================
 
 config:
-  default: true # WHY: Enable default Markdown rules as the project baseline.
+  default: true # WHY: Enable the standard Markdown rules.
 
   # === Line length ===
 
   MD013:
-    line_length: 120 # WHY: Keep authored prose readable in source and diffs.
+    line_length: 100 # WHY: Keep authored prose readable in source and diffs.
     headings: false # WHY: Long headings may be needed for clarity.
     tables: false # WHY: Long table cells may be needed for readability.
     code_blocks: false # WHY: Long code lines should not be wrapped by Markdown lint.
@@ -80,4 +112,19 @@ config:
 
   # === Inline HTML ===
 
-  MD033: false # WHY: Markdown allows raw HTML; docs may need embeds, details, video, images, and custom layout.
+  MD033: false # WHY: Allow HTML embeds, details, video, images, and custom layouts.
+
+# =================================
+# === OVERRIDES (FILE-SPECIFIC) ===
+# =================================
+
+overrides:
+  # WHY: GitHub templates are Markdown fragments, not standalone documents.
+  - filter:
+      - "**/PULL_REQUEST_TEMPLATE.md"
+      - "**/pull_request_template.md"
+      - "**/PULL_REQUEST_TEMPLATE/**/*.md"
+      - "**/ISSUE_TEMPLATE/**/*.md"
+    combine: merge
+    config:
+      MD041: false # WHY: Templates do not require a top-level heading.
