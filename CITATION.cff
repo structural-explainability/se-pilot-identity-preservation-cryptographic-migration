@@ -10,6 +10,10 @@ title: "SE Pilot: Identity Preservation in Cryptographic Migration"
 version: "0.1.0"
 date-released: "2026-12-04"
 
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24844171" # DOI for Zenodo all versions
+
 authors:
   - family-names: Case
     given-names: Denise M.
