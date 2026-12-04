@@ -25,6 +25,21 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Proposed freeze-centric repository organization separating
   experimental commitments, run registrations, execution records,
   interpretations and living documentation.
+- Draft Scientific Record Preservation contract.
+- Research methodology lessons distilled from the earlier SBOM pilot.
+- SHA-256 Git repository initialization.
+- Repository rulesets protecting main and scientific finalization tags.
+- Hybrid development and scientific finalization workflow.
+- Initial Python package, CLI and smoke test.
+- Automated CI checks and Zensical documentation infrastructure.
+- Zenodo integration for independent archival preservation.
+
+### Research Status
+
+- Repository and research infrastructure established.
+- Preservation contract implementation and validation pending.
+- No finalized research freezes.
+- No formal experimental results.
 
 ---
 
@@ -68,6 +83,63 @@ git init --object-format=sha256 --initial-branch=main
 
 git rev-parse --show-object-format
 ```
+
+### GitHub Repo Protect Main Ruleset
+
+1. Open the GitHub repository.
+2. Select Settings / Rules / Rulesets.
+3. Select New ruleset / New tag ruleset.
+4. Name it "**Protect main**.
+5. Set Enforcement status to Active.
+6. On Branch targeting criteria, click
+   **Add target/**, **Include default branch**.
+7. Leave other defaults unchanged.
+8. Click **Create** to create the ruleset.
+9. Verify that the ruleset is active.
+
+#### GitHub Repo Tag Ruleset: Protect Scientific Tags
+
+1. Open the GitHub repository.
+2. Select Settings / Rules / Rulesets.
+3. Select New ruleset / New tag ruleset.
+4. Name it "**Protect scientific tags**.
+5. Set Enforcement status to Active.
+6. Configure the ruleset as follows.
+
+| Setting            | Value              |
+| ------------------ | ------------------ |
+| Bypass list        | Empty              |
+| Target tags        | Include by pattern |
+| Tag pattern        | freeze-\*          |
+| Restrict creations | Disabled           |
+| Restrict updates   | Enabled            |
+| Restrict deletions | Enabled            |
+| Block force pushes | Enabled            |
+
+1. Leave all other rules disabled.
+2. Click **Create** to create the ruleset.
+3. Verify that the ruleset is active.
+
+The pattern protects all scientific finalization tags,
+including:
+
+- Freeze commitment tags: `freeze-NN-aNN`
+- Run finalization tags: `freeze-NN-run-RUN_ID-aNN`
+- Rejected finalization attempt tags.
+
+New scientific tags may be created.
+
+Published scientific tags MUST NOT be moved, deleted or reused.
+
+Software release tags (`vX.Y.Z`) are not affected by this ruleset.
+
+Verify the effectiveness of tag protection before
+establishing the first research freeze.
+
+See:
+
+- [Scientific Record Preservation](./contracts/RECORD_PRESERVATION.md)
+- [GitHub Available Rules for Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 
 ### One-Time Zenodo Authorization
 
