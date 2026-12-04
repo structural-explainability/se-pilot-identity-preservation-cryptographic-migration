@@ -1,5 +1,6 @@
 {
     "cSpell.words": [
+      "capsys",
       "CBOM",
       "cffconvert",
       "Checksummed",
@@ -14,7 +15,9 @@
       "LASTEXITCODE",
       "lifecycles",
       "Lockfiles",
+      "Makefiles",
       "Maryville",
+      "Mathlib",
       "mkdocstrings",
       "orcid",
       "predeclared",
@@ -23,6 +26,7 @@
       "pyproject",
       "pytest",
       "sdist",
+      "stdlib",
       "unanchorable",
       "unevaluable",
       "YYYYMMDDTHHMMSSZ",

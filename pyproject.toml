@@ -50,7 +50,7 @@ classifiers = [
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries",
     "Topic :: Utilities",
     "Intended Audience :: Developers",
@@ -63,11 +63,15 @@ classifiers = [
 dependencies = []
 
 # === 5. PROJECT URLS ===
-urls.Changelog = "https://github.com/analytics-toolworks/privacy-logger/blob/main/CHANGELOG.md"
-urls.Documentation = "https://analytics-toolworks.github.io/privacy-logger/"
-urls.Homepage = "https://github.com/analytics-toolworks/privacy-logger"
-urls.Issues = "https://github.com/analytics-toolworks/privacy-logger/issues"
-urls.Repository = "https://github.com/analytics-toolworks/privacy-logger"
+urls.Changelog = "https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration/blob/main/CHANGELOG.md"
+urls.Documentation = "https://structural-explainability.github.io/se-pilot-identity-preservation-cryptographic-migration/"
+urls.Homepage = "https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration"
+urls.Issues = "https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration/issues"
+urls.Repository = "https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration"
+
+# === 6. PROJECT SCRIPTS ===
+[project.scripts]
+se-pilot-identity-preservation-cryptographic-migration = "se_pilot_identity_preservation_cryptographic_migration.cli:main"
 
 # ============================================================
 # === DEPENDENCY GROUPS ===
@@ -105,10 +109,10 @@ version.search_parent_directories = true
 version.tag-pattern = "^(?:v)?(?P<version>\\d+\\.\\d+\\.\\d+)$"
 
 # WHY: Writes computed version into src/*/_version.py at build time.
-build.hooks.vcs.version-file = "src/privacy_logger/_version.py"
-build.targets.wheel.packages = ["src/privacy_logger"]
+build.hooks.vcs.version-file = "src/se_pilot_identity_preservation_cryptographic_migration/_version.py"
+build.targets.wheel.packages = ["src/se_pilot_identity_preservation_cryptographic_migration"]
 build.targets.sdist.include = [
-    "src/privacy_logger",
+    "src/se_pilot_identity_preservation_cryptographic_migration",
     "CHANGELOG.md",
     "CITATION.cff",
     "LICENSE",
