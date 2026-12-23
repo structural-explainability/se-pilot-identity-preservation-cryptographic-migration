@@ -46,6 +46,15 @@ The investigation distinguishes:
 - What the available evidence reveals.
 - What judgments that evidence supports.
 
+The research question covers the whole program.
+Preservation of a cryptographic use can mean different claims:
+
+| Claim | Question | First experiment (E01) |
+| --- | --- | --- |
+| Obligation fulfillment | Is the original obligation fulfilled after the change? | Investigated |
+| Use persistence | Does the original use still exist after the change? | Not investigated |
+| Fulfillment relationship persistence | Does the original use still fulfill the original obligation after the change? | Investigated |
+
 ## Initial Identity Criterion
 
 The initial investigation considers preservation of a security
@@ -62,6 +71,14 @@ by themselves, establish or refute preservation.
 
 This criterion is proposed for the initial controlled experiments.
 It is not intended as a universal definition of cryptographic identity.
+
+Preservation of the obligation corresponds to obligation fulfillment.
+Fulfillment relationship persistence additionally requires
+that the same use fulfills the obligation.
+E01 reports the two claims separately.
+
+E01 declares values for all three elements of each obligation
+and compares obligations by those values, not by name.
 
 Subsequent experiments may investigate alternative criteria,
 including changes to the verifier and the protected artifact.

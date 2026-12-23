@@ -11,6 +11,44 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- E01 refinements in the research roadmap, design approved 2026-12-23:
+  obligation fulfillment and fulfillment relationship persistence
+  reported independently for the before-and-after states,
+  use persistence defined and not investigated,
+  declared criterion and continuity, History E,
+  the continuity assumption and mapping evidence as separate conditions,
+  claim-specific developer assertions,
+  and justified conclusions distinguished from correct ones.
+  The original E01 predictions and conditions are unchanged.
+- E01 definition of a cryptographic use, declared experimental
+  population, and basis of each judgment: whether the evidence alone
+  is sufficient, which additional premise is required, and whether
+  that premise is satisfied in the constructed history.
+- Proposed E03 research question on successful, claim-specific
+  and partial corroboration.
+- E01 obligation elements and comparison rules, the information
+  supplied to and withheld from the evaluator, declared coverage
+  for each condition, and the conclusions that depend on
+  population or coverage.
+- Proposed E09 research question on relaxing population
+  and coverage guarantees, accounting for population information
+  obtainable through other evidence.
+
+### Changed
+
+- Program research objective distinguished from the claims
+  investigated in E01, in the roadmap, Study Overview and README.
+- Infrastructure status reports checker implementation, engineering
+  validation, contract adoption, repository protections
+  and lifecycle validation separately.
+
+### Fixed
+
+- Draft E01 text no longer describes uniqueness as weaker than continuity;
+  in general, neither implies the other.
+
 ---
 
 ## [0.1.0] - 2026-12-04

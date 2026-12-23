@@ -53,6 +53,13 @@ inventory standard or discovery tool.
 > cryptographic use has been preserved across intentional change,
 > under a declared identity criterion and stated trust assumptions?
 
+This question covers the whole research program.
+The first experiment investigates two claims within it:
+whether the original security obligation is still fulfilled after
+the change, and whether the original use still fulfills it.
+Whether the original use still exists, considered by itself,
+is not investigated in the first experiment.
+
 Supporting questions include:
 
 - What distinctions do cryptographic discovery tools preserve?
@@ -101,15 +108,23 @@ individually as the research develops.
 
 Research design and infrastructure preparation.
 
-The initial experiment investigates two constructed migration
-histories with identical observable evidence but different
-ground-truth correspondence outcomes.
+The design of the initial experiment is approved
+but not yet frozen or implemented.
+It investigates three constructed migration histories
+with identical mechanism and location observations
+but different ground truth.
+Two histories are from the original proposal,
+and the third was added during refinement.
 
 No research freeze has been established.
 No formal experimental results are claimed.
 
-The scientific record preservation conventions are proposed,
-not yet implemented or validated.
+The record integrity checker is implemented and passes its
+engineering validation suite.
+The preservation contract remains a draft and is not yet
+fully adopted in this repository.
+The [Research Roadmap](docs/en/research-roadmap.md#current-status)
+lists the outstanding infrastructure work.
 
 ## Role in Structural Explainability
 
