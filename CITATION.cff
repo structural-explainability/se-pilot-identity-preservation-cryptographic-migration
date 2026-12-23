@@ -1,10 +1,13 @@
 # ============================================================
 # CITATION.cff (How to cite this project)
 # ============================================================
+# USAGE: See https://citation-file-format.github.io/ for details.
+# check with:
+# uvx cffconvert --validate
 
 cff-version: "1.2.0"
 type: software
-message: "If you use this work, please cite it using the metadata in this file."
+message: "If you use this work, please cite it using the metadata in this file (CITATION.cff)."
 
 title: "SE Pilot: Identity Preservation in Cryptographic Migration"
 version: "0.1.0"

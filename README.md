@@ -1,4 +1,4 @@
-# SE Pilot: Identity Preservation in Software Supply Chains
+# SE Pilot: Identity Preservation in Cryptographic Migration
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24844171.svg)](https://doi.org/10.5281/zenodo.24844171)
 [![Docs Site](https://img.shields.io/badge/docs-site-blue?logo=github)](https://structural-explainability.github.io/se-pilot-identity-preservation-cryptographic-migration/)
@@ -134,7 +134,7 @@ This pilot is motivated by the SE-210 Operational Identity framework:
 - [Repo: Executable verification of the finite mathematical core of SE-210](https://github.com/structural-explainability/se-verification-operational-identity)
 
 The study builds on methodological experience from the
-[SE Pilot: Identity Preservation in Software Supply Chains](https://github.com/structural-explainability/se-pilot-identity-preservation-cryptographic-migration).
+[SE Pilot: Identity Preservation in Software Supply Chains](https://github.com/structural-explainability/se-pilot-identity-preservation-supply-chain-software).
 
 The earlier pilot investigates preservation across transformations
 of software supply-chain representations.
@@ -191,8 +191,6 @@ registrations/
 results/
     freeze-01/
 interpretations/
-tools/
-    record-integrity/
 ```
 
 Each freeze is a self-contained research project.
@@ -201,7 +199,8 @@ Experimental results accumulate outside the freeze directory.
 Recorded interpretations are append-only.
 
 The integrity verification infrastructure is maintained independently
-of the frozen scientific instruments.
+of the frozen scientific instruments, in
+[se-scientific-record-kit](https://github.com/structural-explainability/se-scientific-record-kit).
 
 ## Development
 

@@ -13,6 +13,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
+- Phase 0B record integrity checker, developed in `tools/record-integrity/`:
+  SHA256SUMS generation and verification, tag and content agreement,
+  registration-before-run, references, and trusted-base comparison.
+- Disposable SHA-256 repository tests for the contract's Must Fail
+  and Must Pass cases, each rejection asserting its reason code.
 - E01 refinements in the research roadmap, design approved 2026-12-23:
   obligation fulfillment and fulfillment relationship persistence
   reported independently for the before-and-after states,
@@ -38,6 +43,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Changed
 
+- The record integrity checker and its tests moved to
+  [se-scientific-record-kit](https://github.com/structural-explainability/se-scientific-record-kit),
+  which now owns the checker and the canonical preservation contract.
+  This repository no longer runs the checker tests.
+- Pre-freeze hit list in `contracts/TODO.md`.
 - Program research objective distinguished from the claims
   investigated in E01, in the roadmap, Study Overview and README.
 - Infrastructure status reports checker implementation, engineering
@@ -46,6 +56,12 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Fixed
 
+- README title and earlier-pilot link.
+- `pyproject.toml` description, development status and fallback version.
+- `.gitattributes` and `prek.toml` now protect `freezes/`,
+  `registrations/`, `results/` and `interpretations/`
+  (previously carried SBOM pilot paths).
+- Roadmap heading and changelog typos; main ruleset is a branch ruleset.
 - Draft E01 text no longer describes uniqueness as weaker than continuity;
   in general, neither implies the other.
 
@@ -111,7 +127,7 @@ The governing procedure is specified in
 
 Follow these steps exactly when creating a new release.
 
-### One-Time GitHub Repo Creation (SHA-265)
+### One-Time GitHub Repo Creation (SHA-256)
 
 Init GitHub pilot repo using SHA-256 (rather than default SHA-1)
 and verify:
@@ -126,8 +142,8 @@ git rev-parse --show-object-format
 
 1. Open the GitHub repository.
 2. Select Settings / Rules / Rulesets.
-3. Select New ruleset / New tag ruleset.
-4. Name it "**Protect main**.
+3. Select New ruleset / New branch ruleset.
+4. Name it **Protect main**.
 5. Set Enforcement status to Active.
 6. On Branch targeting criteria, click
    **Add target/**, **Include default branch**.
@@ -140,7 +156,7 @@ git rev-parse --show-object-format
 1. Open the GitHub repository.
 2. Select Settings / Rules / Rulesets.
 3. Select New ruleset / New tag ruleset.
-4. Name it "**Protect scientific tags**.
+4. Name it **Protect scientific tags**.
 5. Set Enforcement status to Active.
 6. Configure the ruleset as follows.
 

@@ -215,18 +215,14 @@ tests/**  linguist-documentation
 # === CUSTOM: Preserved research evidence ===
 # ============================================================
 
-# WHY: These research artifacts are hash-recorded or otherwise treated as
-# byte-preserved evidence.
+# WHY: These research records are checksum-manifested (SHA256SUMS) and must
+# remain byte-stable across platforms (RECORD_PRESERVATION.md section 7).
 # WHY: -text disables Git line-ending normalization without marking the files
 # binary, so readable text diffs remain available.
 # NOTE: These rules appear after the ALL-REPOS rules because later matching
 # rules override earlier attributes for the same paths.
 
-validation/**/source.*.json            -text
-validation/**/target.*.json            -text
-validation/**/attestation.jsonl        -text
-generalization/sources/**              -text
-generalization/results/** -text
-
-# Preserve all executor smoke evidence exactly as generated.
-validation/executor-smoke/** -text
+freezes/**          -text
+registrations/**    -text
+results/**          -text
+interpretations/**  -text

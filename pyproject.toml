@@ -34,7 +34,7 @@ build-backend = "hatchling.build"
 # === 1. PROJECT IDENTITY ===
 name = "se-pilot-identity-preservation-cryptographic-migration"
 dynamic = ["version"]
-description = "Test source-grounded identity-preservation conformance across software supply-chain representations."
+description = "Investigate the evidence required to establish identity preservation across cryptographic migrations."
 
 # === 2. PROJECT ATTRIBUTION ===
 requires-python = ">=3.15"
@@ -45,7 +45,7 @@ authors = [{ name = "Denise Case" }]
 # === 3. PROJECT DISCOVERY ===
 keywords = ["automation", "command-line", "pqc", "github", "security", "uvx"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 3 - Alpha",
     "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
@@ -103,7 +103,7 @@ docs = [
 # WHY: Version is derived from git tags at build time.
 version.source = "vcs"
 # Used when no git tags are present. Keep in sync with CITATION.cff.
-version.fallback-version = "1.0.0"
+version.fallback-version = "0.1.0"
 # WHY: Allow hatch-vcs to find the Git root from isolated build contexts.
 version.search_parent_directories = true
 version.tag-pattern = "^(?:v)?(?P<version>\\d+\\.\\d+\\.\\d+)$"
@@ -127,3 +127,10 @@ build.targets.sdist.include = [
 # This keeps the canonical setup command identical across project types while
 # allowing each repository to declare only the tooling it actually needs.
 default-groups = "all"
+
+# === TOOL: PYTEST ===
+
+[tool.pytest.ini_options]
+# WHY: The record integrity checker moved to se-scientific-record-kit.
+# Its relocated copy in tools/record-integrity/ is not tested here.
+testpaths = ["tests"]
