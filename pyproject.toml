@@ -131,6 +131,6 @@ default-groups = "all"
 # === TOOL: PYTEST ===
 
 [tool.pytest.ini_options]
-# WHY: The record integrity checker moved to se-scientific-record-kit.
-# Its relocated copy in tools/record-integrity/ is not tested here.
+# WHY: The record integrity checker is maintained and tested
+# in se-scientific-record-kit.
 testpaths = ["tests"]

@@ -43,7 +43,7 @@ This section is kept as the record of the work done here.
 - [x] SHA256SUMS generation (working tree) and verification
       (from git objects, so line-ending conversion cannot mask changes).
 - [x] Record formats for registrations, run records and
-      interpretations (documented in `tools/record-integrity/README.md`).
+      interpretations (now in contract 0.2.0, section 11).
 - [x] Head-state checks: manifests, tags, tag/content agreement,
       governing contract, terminal status, freeze tag/commit,
       references, registration-before-run.
@@ -57,12 +57,12 @@ This section is kept as the record of the work done here.
 - [x] Must Fail 12 covers a consumer's selected checker commit;
       Must Fail 15 is allocated to ruleset verification (in the kit).
 - [x] Suite run on Windows and WSL Ubuntu: Must Pass 8 (in the kit).
-- [ ] Remove `tools/record-integrity/` once the kit is committed.
+- [x] Remove `tools/record-integrity/` once the kit is committed.
 
 ## C. Phase 0C: trusted workflows and protections
 
-- [ ] Replace `contracts/RECORD_PRESERVATION.md` (0.1.0) with a
-      byte-identical copy of the kit's canonical contract.
+- [x] Replace `contracts/RECORD_PRESERVATION.md` (0.1.0) with a
+      byte-identical copy of the kit's canonical contract (0.2.0).
 - [ ] `record-integrity.yml`: on push to main, run the checker
       at HEAD, using the kit commit selected in the workflow (full SHA).
 - [ ] Pull-request check that runs the kit commit selected by the

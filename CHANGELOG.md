@@ -46,7 +46,9 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - The record integrity checker and its tests moved to
   [se-scientific-record-kit](https://github.com/structural-explainability/se-scientific-record-kit),
   which now owns the checker and the canonical preservation contract.
-  This repository no longer runs the checker tests.
+  This repository no longer holds the checker or runs its tests.
+- Preservation contract updated from draft 0.1.0 to draft 0.2.0,
+  a byte-identical copy of the canonical contract in se-scientific-record-kit.
 - Pre-freeze hit list in `contracts/TODO.md`.
 - Program research objective distinguished from the claims
   investigated in E01, in the roadmap, Study Overview and README.

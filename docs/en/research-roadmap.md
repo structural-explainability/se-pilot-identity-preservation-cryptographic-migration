@@ -1039,14 +1039,14 @@ and any earlier interpretations they supersede.
 
 Phase 0: research design and infrastructure preparation.
 
-Infrastructure status as of 2026-12-23:
+Infrastructure status as of 2026-12-26:
 
 | Milestone | Status |
 | --- | --- |
 | Checker implementation | Complete. Released in se-scientific-record-kit 0.1.0. |
 | Engineering validation of the checker | The validation suite passes on Windows and Linux. |
 | Preservation contract | Draft. The canonical version is 0.2.0 in se-scientific-record-kit. |
-| Contract adoption in this repository | Incomplete. This repository holds version 0.1.0 and has no trusted integrity workflow. |
+| Contract adoption in this repository | Incomplete. This repository holds version 0.2.0 and has no trusted integrity workflow. |
 | Repository protections | Partly configured and not yet tested. |
 | Rehearsal in a disposable repository | Not completed. |
 | Full lifecycle validation | Not completed. |
@@ -1054,7 +1054,6 @@ Infrastructure status as of 2026-12-23:
 Outstanding infrastructure work:
 
 - Rehearse the checker in a disposable repository.
-- Adopt the current contract in this repository.
 - Add the trusted workflow, which selects a reviewed
   and rehearsed checker commit.
 - Prevent squash and rebase merges of finalized records,

@@ -1,8 +1,14 @@
 # Scientific Record Preservation
 
-Version: 0.1.0
+Version: 0.2.0
 
 Status: Draft
+
+Canonical source:
+[se-scientific-record-kit](https://github.com/structural-explainability/se-scientific-record-kit/blob/main/contracts/RECORD_PRESERVATION.md).
+Consuming repositories keep a byte-identical copy at
+`contracts/RECORD_PRESERVATION.md`.
+Changes from 0.1.0 are listed in section 12.
 
 ## 1. Principle
 
@@ -221,6 +227,19 @@ Pull request integrity checks MUST use a trusted
 workflow and checker from the protected base.
 Proposed files MUST be treated as data.
 
+The checker MAY be maintained outside the consuming repository.
+The trusted workflow on the protected base MUST select the checker
+by a full reviewed commit SHA of se-scientific-record-kit.
+A checker commit supplied by the proposed change MUST NOT be used.
+A tag, branch, version range or package-index release
+does not satisfy this requirement.
+
+Pinning alone does not establish trust:
+the commit MUST be selected by the trusted base workflow.
+
+Distribution through a package index supports ordinary use.
+It is separate from trusted scientific record validation.
+
 ### Safeguards
 
 The preservation strategy uses complementary safeguards.
@@ -362,7 +381,18 @@ interpretations/** -text
 The first integrity checker and workflow are reviewed and
 pushed before any scientific record exists on main.
 
-Validation in a disposable repository precedes Freeze 01.
+The checker is maintained in se-scientific-record-kit.
+In a consuming repository, the trusted record integrity workflow,
+including its selected checker commit (REQ-H04),
+is reviewed and pushed before any scientific record exists on main.
+
+Validation in a disposable repository precedes Freeze 01:
+
+1. Each checker version is rehearsed once,
+   in a disposable repository, before any consuming
+   repository selects it.
+2. Each consuming repository verifies its integration
+   separately before its Freeze 01.
 
 ## 9. Validation
 
@@ -404,6 +434,25 @@ Each rejection test confirms the expected reason.
 11. successful finalization following a rejected attempt
     without changing the record identity
 
+### Validation Responsibility
+
+The checker confirms each Must Fail and Must Pass case
+from repository state, except:
+
+1. Must Fail 12: in a consuming repository, weakening the
+   checker means changing the trusted workflow or its selected
+   checker commit. The checker rejects such a change made
+   together with a scientific record.
+   A proposed change that runs its own altered workflow is
+   prevented by REQ-H04, not by the checker.
+2. Must Fail 15: reuse of a published finalization attempt tag
+   cannot be detected from repository state.
+   It is allocated to ruleset verification: the tag ruleset
+   blocks it, and each checker rehearsal and consumer
+   integration verifies that the ruleset rejects it.
+3. Must Pass 9: reproduction without historical results is a
+   property of each freeze's instrument and is tested in the freeze.
+
 ## 10. Limits and Open Verification
 
 1. Unregistered executions cannot be detected.
@@ -420,3 +469,94 @@ Each rejection test confirms the expected reason.
 9. To verify: rejected finalization attempts remain
    preserved without preventing subsequent valid
    finalization of the same scientific record.
+
+## 11. Record Formats
+
+These formats are normative.
+
+### Checksum Manifest
+
+`SHA256SUMS` lists every file in its record directory except itself,
+one line per file:
+
+```text
+<64 lowercase hex>  <posix path relative to the record directory>
+```
+
+The digest is SHA-256 of the file bytes.
+Digest and path are separated by two spaces.
+Lines end with LF and are sorted by UTF-8 path bytes.
+
+### Freeze
+
+1. Location: `freezes/freeze-NN/`, where `NN` is two digits.
+2. A freeze is a draft until its `SHA256SUMS` exists.
+3. A finalized freeze MUST contain
+   `contracts/RECORD_PRESERVATION.md` (REQ-P03).
+4. Finalization tag: `freeze-NN-aNN`.
+5. Directories under `freezes/` whose names do not match
+   `freeze-NN`, such as a `freeze-NN` template, are not records.
+
+### Registration
+
+Location: `registrations/freeze-NN/RUN_ID.toml`.
+
+```toml
+freeze = "freeze-01"
+run_id = "20270101T120000Z"
+```
+
+`freeze` and `run_id` MUST match the path.
+
+### Run
+
+Location: `results/freeze-NN/RUN_ID/`, containing `RUN.toml`,
+`SHA256SUMS` and the run's outputs.
+Finalization tag: `freeze-NN-run-RUN_ID-aNN`.
+
+```toml
+freeze = "freeze-01"
+run_id = "20270101T120000Z"
+freeze_tag = "freeze-01-a01"
+freeze_commit = "<full commit id the tag peels to>"
+status = "completed"           # completed | failed | aborted | not-executed
+# reason = "..."               # required when not-executed
+```
+
+1. `freeze` and `run_id` MUST match the path.
+2. `freeze_tag` MUST be the freeze's accepted finalization tag,
+   and `freeze_commit` the full commit it resolves to (REQ-P02).
+3. `status` MUST be a terminal status.
+4. `reason` MUST be present and nonempty when `status` is `not-executed`.
+
+### Interpretation
+
+Location: `interpretations/ID.toml`.
+
+```toml
+id = "I0001"
+supports = ["freeze-01/20270101T120000Z"]
+supersedes = []                # interpretation ids
+```
+
+1. `id` MUST match the file name and begin with a letter or digit,
+   followed by letters, digits, `.`, `_` or `-`.
+2. `supports` MUST list `freeze-NN/RUN_ID` references
+   to finalized runs (REQ-R02, REQ-R04).
+3. `supersedes`, when present, MUST be a list of existing
+   interpretation ids.
+
+## 12. Changes from 0.1.0
+
+1. The canonical source is se-scientific-record-kit.
+2. Record formats are normative (section 11).
+3. Section 8: the checker may be maintained outside the
+   consuming repository; each checker version is rehearsed once
+   in a disposable repository, and each consuming repository
+   verifies its integration separately.
+4. REQ-H04: the trusted base workflow selects the checker by a
+   full reviewed commit SHA; pinning alone does not establish trust;
+   package-index distribution is separate from trusted validation.
+5. Section 9: Must Fail 12 in a consuming repository covers the
+   trusted workflow and its selected checker commit;
+   Must Fail 15 is allocated to ruleset verification.

@@ -121,8 +121,9 @@ No formal experimental results are claimed.
 
 The record integrity checker is implemented and passes its
 engineering validation suite.
-The preservation contract remains a draft and is not yet
-fully adopted in this repository.
+The preservation contract remains a draft.
+This repository holds the current version, 0.2.0,
+and does not yet have the trusted workflow it requires.
 The [Research Roadmap](docs/en/research-roadmap.md#current-status)
 lists the outstanding infrastructure work.
 
